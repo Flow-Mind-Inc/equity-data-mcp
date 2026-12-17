@@ -26,6 +26,8 @@ Sign-in is OAuth with your Mad Dog Alpha account; the client opens a browser the
 
 All tools are read-only. Reading a stock uses one Data Pass from your Mad Dog Alpha account, and the pass opens that stock to every tool for 24 hours. The free plan includes 30 passes a month; MCP Pro includes 1,500 for $9.99 a month.
 
+Full reference — every tool's inputs, read/write class, errors and rate limits: [docs/REFERENCE.md](docs/REFERENCE.md).
+
 ## Connect
 
 **Claude** (claude.ai, Desktop): Settings → Connectors → Add custom connector → paste the URL.
