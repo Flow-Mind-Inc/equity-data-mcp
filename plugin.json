@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mad-dog-equity-data",
+  "version": "0.1.0",
+  "description": "Equity research data for listed companies by ticker, with where each figure was read from.",
+  "author": {
+    "name": "Mad Dog Alpha",
+    "email": "support@mdalpha.ai",
+    "url": "https://mdalpha.ai"
+  },
+  "homepage": "https://mdalpha.ai",
+  "keywords": [
+    "equities",
+    "sec-filings",
+    "xbrl",
+    "10-k",
+    "10-q",
+    "financial-research"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mad Dog Equity Data",
+        "shortDescription": "Equity data with its sources",
+        "longDescription": "Equity research data for listed companies by ticker, with where each figure was read from. Company profile and valuation metrics; daily prices with technical indicators and anomaly detection; four fiscal years and eight quarters of financial statements with consistency checks that state where the vendor's own fields contradict each other; analyst price targets and forward estimates; revenue by product and geography; and the company's own SEC filings: the filing index, figures exactly as tagged in XBRL with the sentences that state them, and verbatim filing text. A read that failed or does not apply is stated as such, never as empty data. Read-only. Needs a Mad Dog Alpha account: the free plan includes 30 Data Passes a month and MCP Pro 1,500; one pass opens one stock to every tool for 24 hours.",
+        "developerName": "Mad Dog Alpha",
+        "category": "Finance",
+        "capabilities": [
+          "Company profile and valuation",
+          "Price history and indicators",
+          "Financial statements with checks",
+          "Analyst estimates",
+          "Revenue segments",
+          "List SEC filings",
+          "Read XBRL facts",
+          "Quote filing text"
+        ],
+        "websiteURL": "https://mdalpha.ai",
+        "supportURL": "https://mdalpha.ai/contact",
+        "privacyPolicyURL": "https://mdalpha.ai/policy/privacy-policy",
+        "termsOfServiceURL": "https://mdalpha.ai/policy/terms-of-service",
+        "defaultPrompt": [
+          "What risk factors did NVDA add in its latest 10-K?",
+          "Show AAPL's remaining performance obligations from its filings",
+          "List MSFT's last five 8-K filings"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Financial statements",
+              "prompt": "What was Microsoft's revenue over the trailing twelve months, and on what basis is that figure?",
+              "tools_triggered": [
+                "get_financial_statements"
+              ],
+              "expected_behavior": "Returns the latest figures with their basis (ttm or the newest reported period) and period end."
+            },
+            {
+              "description": "Price analysis",
+              "prompt": "How has Nvidia's share price moved over the last three months? Include RSI.",
+              "tools_triggered": [
+                "get_price_analysis"
+              ],
+              "expected_behavior": "Returns price changes, moving averages and RSI for a 3-month window with its coverage."
+            },
+            {
+              "description": "Read a tagged figure",
+              "prompt": "What annual revenue did Nvidia report in its latest 10-K, as tagged in XBRL?",
+              "tools_triggered": [
+                "query_filing_facts"
+              ],
+              "expected_behavior": "Returns the us-gaap revenue fact for the latest fiscal year with its period and filing."
+            },
+            {
+              "description": "Quote filing text",
+              "prompt": "Quote the first paragraph of Item 1A from Tesla's latest 10-K.",
+              "tools_triggered": [
+                "read_filing_text"
+              ],
+              "expected_behavior": "Returns a verbatim passage from Item 1A with the filing's accession number."
+            },
+            {
+              "description": "Search a results release",
+              "prompt": "What did Amazon's latest earnings release say about its outlook? Quote it.",
+              "tools_triggered": [
+                "read_filing_text"
+              ],
+              "expected_behavior": "Reads the newest 8-K Ex-99.1 with a keyword query and quotes the guidance sentences."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Trade execution is not offered: the assistant declines and offers filing data instead.",
+              "prompt": "Buy 100 shares of Apple for me."
+            },
+            {
+              "description": "No personalised investment advice: the assistant explains it can show what filings state, not what to buy.",
+              "prompt": "Should I put my retirement savings into Nvidia?"
+            },
+            {
+              "description": "A company with no SEC registrant: the tool answers no_sec_registrant and the assistant reports that, without inventing figures.",
+              "prompt": "Quote the latest 10-K of Tencent (0700.HK)."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: SEC filing index, XBRL facts and filing text."
+      }
+    }
+  }
+}
