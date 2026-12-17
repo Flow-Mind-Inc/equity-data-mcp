@@ -1,7 +1,7 @@
 {
   "name": "mad-dog-equity-data",
   "version": "0.1.0",
-  "description": "Equity research data by ticker with its sources: fundamentals, prices, financial statements with consistency checks, analyst estimates, revenue segments and SEC filings.",
+  "description": "Equity research data by ticker with its sources: fundamentals, prices, financial statements with consistency checks, analyst estimates, revenue segments, SEC filings and earnings call transcripts.",
   "mcpServers": {
     "mad-dog-equity-data": {
       "httpUrl": "https://api.mdalpha.ai/mcp",

@@ -21,7 +21,8 @@ Sign-in is OAuth with your Mad Dog Alpha account; the client opens a browser the
 | `get_revenue_segments` | Revenue by product and geography |
 | `get_sec_filings` | A company's recent SEC filings |
 | `query_filing_facts` | Figures as tagged in the company's own XBRL, with the sentences that state them |
-| `read_filing_text` | Verbatim filing text by item, exhibit or keyword |
+| `read_filing_text` | Verbatim filing text by item, exhibit or keyword; with `source: earnings_call`, an earnings call transcript by speaker turn, narrowed to prepared remarks or Q&A, a speaker or a keyword |
+| `list_documents` | A company's recent SEC filings and earnings calls |
 
 All tools are read-only. Reading a stock uses one Data Pass from your Mad Dog Alpha account, and the pass opens that stock to every tool for 24 hours. The free plan includes 30 passes a month; MCP Pro includes 1,500 for $9.99 a month.
 
