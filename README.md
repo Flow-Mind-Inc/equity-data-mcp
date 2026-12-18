@@ -40,7 +40,7 @@ Full reference — every tool's inputs, read/write class, errors and rate limits
 url = "https://api.mdalpha.ai/mcp"
 ```
 
-**Gemini CLI**: `gemini extensions install https://github.com/sam890306/equity-data-mcp`, then `/mcp auth mad-dog-equity-data`.
+**Gemini CLI**: `gemini extensions install https://github.com/Flow-Mind-Inc/equity-data-mcp`, then `/mcp auth mad-dog-equity-data`.
 
 ## Notes
 
